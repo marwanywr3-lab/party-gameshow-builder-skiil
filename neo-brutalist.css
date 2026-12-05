@@ -1,0 +1,124 @@
+/* Neo-brutalist TV theme. Design tokens live in :root so a theme swap changes the look, not the logic.
+   Layout uses logical properties (inline-start/end) so RTL and LTR work with one stylesheet. */
+
+:root {
+  --bg: #fff3d6;
+  --ink: #111111;
+  --paper: #ffffff;
+  --accent-1: #ff5c39;   /* primary action */
+  --accent-2: #2ec4b6;   /* secondary */
+  --accent-3: #ffd60a;   /* highlight */
+  --correct: #16a34a;    /* always paired with a label or icon, never color alone */
+  --wrong: #dc2626;
+  --border: 4px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --radius: 0;
+  --font-ar: "Noto Kufi Arabic", "Tahoma", "Arial", sans-serif;
+  --font-en: "Archivo Black", "Arial Black", "Helvetica Neue", sans-serif;
+  --font-body: var(--font-ar);
+  --space: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;          /* Arabic needs more line height than Latin */
+  font-size: 1.1rem;         /* Arabic often reads smaller; start larger */
+}
+
+.wrap { max-width: 1100px; margin-inline: auto; padding: var(--space); display: grid; gap: var(--space); }
+.stage { background: var(--ink); }
+.stage .wrap { background: var(--bg); min-height: 100vh; }
+.phone .wrap { max-width: 520px; }
+
+.bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space); flex-wrap: wrap; }
+h1, h2, h3 { font-family: var(--font-body); font-weight: 900; margin: 0 0 .5rem; }
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.8rem; }
+
+.card {
+  background: var(--paper);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+  border-radius: var(--radius);
+}
+
+.chip {
+  background: var(--accent-3);
+  border: var(--border);
+  padding: .25rem .75rem;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.muted { opacity: .75; margin: .25rem 0; }
+.joinurl { display: block; word-break: break-all; background: var(--accent-3); padding: .5rem; border: 2px solid var(--ink); }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+
+.list { margin: 0; padding-inline-start: 1.5rem; }
+.list li { padding: .25rem 0; font-weight: 700; }
+
+.question .choices { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }
+.question .choices li {
+  border: var(--border);
+  padding: .75rem;
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+}
+.question .choices li.correct { background: var(--correct); color: #fff; }
+
+.timer {
+  font-family: var(--font-en);
+  font-size: 3rem;
+  text-align: center;
+  background: var(--accent-2);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: .25rem 1rem;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 900;
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--border);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: .65rem 1.1rem;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.primary { background: var(--accent-1); }
+.btn:focus-visible { outline: 4px solid var(--accent-2); outline-offset: 3px; }
+
+.controls { display: flex; gap: var(--space); flex-wrap: wrap; justify-content: center; }
+
+.choices-grid { display: grid; gap: 10px; }
+.choices-grid .choice { text-align: start; width: 100%; }
+.choices-grid .choice.correct { background: var(--correct); color: #fff; }
+
+input {
+  font: inherit;
+  padding: .6rem;
+  border: var(--border);
+  width: 100%;
+  margin-bottom: var(--space);
+  border-radius: var(--radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

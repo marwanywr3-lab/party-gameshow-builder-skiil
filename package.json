@@ -1,0 +1,16 @@
+{
+  "name": "party-gameshow-builder",
+  "version": "1.0.0",
+  "description": "Claude Code and Codex skill for building party games and TV-style game shows.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "validate": "node scripts/validate-questions.mjs examples/arabic-quiz/questions.json",
+    "simulate": "node scripts/simulate-players.mjs --players 12 --questions examples/arabic-quiz/questions.json",
+    "config": "node scripts/write-config.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

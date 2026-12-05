@@ -1,0 +1,27 @@
+{
+  "title": "جولة الخداع",
+  "lang": "ar",
+  "rtl": true,
+  "mode": "bluff",
+  "scoring": "accuracy",
+  "basePoints": 500,
+  "timeLimitMs": 45000,
+  "questions": [
+    {
+      "id": "bluff-001",
+      "category": "حيوانات",
+      "prompt": "أكبر عين بين الحيوانات البرية تعود إلى: ……",
+      "choices": ["النعامة", "الفيل", "الزرافة", "الدب القطبي"],
+      "answerIndex": 0,
+      "difficulty": 2
+    },
+    {
+      "id": "bluff-002",
+      "category": "جسم الإنسان والحيوان",
+      "prompt": "يملك الأخطبوط في جسمه: ……",
+      "choices": ["قلباً واحداً", "قلبين", "ثلاثة قلوب", "أربعة قلوب"],
+      "answerIndex": 2,
+      "difficulty": 2
+    }
+  ]
+}
