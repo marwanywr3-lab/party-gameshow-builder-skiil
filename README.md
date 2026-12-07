@@ -4,11 +4,11 @@ An open-source **skill for Claude Code and OpenAI Codex** that helps developers 
 
 The skill brings three things:
 
-- **A format library:** 15 game formats, each with the flow, default rules, edge cases, and variants. Examples include Family Feud-style survey guessing, Fibbage-style bluffing, Price Is Right-style pricing, Millionaire-style ladders, Jeopardy-style boards, Wheel of Fortune-style letter puzzles, and Mafia/Werewolf-style social deduction.
+- **A format library:** 23 game formats, each with the flow, default rules, edge cases, and variants. It covers TV game shows (Family Feud-style survey guessing, Price Is Right-style pricing, Millionaire-style ladders, Jeopardy-style boards, Wheel of Fortune-style letter puzzles), party games (Fibbage-style bluffing, Quiplash-style writing and voting, Drawful-style drawing, Mafia-style social deduction), and Gulf and Arabic formats (category quizzes with lifelines, host-projected trivia packs, letter races, and traditional yard and table games).
 - **Ready templates:** a shared game engine, a host screen, player phones, and a single-file pass-and-play app. Everything runs without a build step.
-- **Design guidance:** visual identity for game shows, TV-set cues, neo-brutalist and classic themes, and Arabic right-to-left typography.
+- **Design guidance:** a gate of questions before any build, visual identity presets (Gulf Majlis, Neo-Brutalist, TV Classic, Night Lamp, Field Day), screen patterns from lobby to finale, TV-set cues, and Arabic right-to-left typography.
 
-Arabic (RTL) and English are both supported.
+Arabic (RTL) and English are both supported. The skill asks about the game before it builds: format, players, screen, rules, look, and language. You can answer "use defaults" at any time.
 
 ## What you get
 
@@ -111,8 +111,9 @@ For party or game-show projects, follow .agents/skills/party-gameshow-builder/SK
 party-gameshow-builder/
 ├── SKILL.md                     # the skill: workflow, rules, defaults
 ├── references/
-│   ├── formats/                 # 15 game-format cards + INDEX.md
-│   ├── design/                  # identity, TV cues, themes, Arabic RTL, discovery questions
+│   ├── formats/                 # 23 game-format cards + INDEX.md
+│   ├── design/                  # discovery questions, identity presets, screen patterns, TV cues, Arabic RTL
+│   ├── research/sources.md      # named games, what the sources said, what is still unknown
 │   ├── realtime-protocol.md     # messages, clock sync, lifecycle
 │   ├── security.md              # keys, what is and is not protected
 │   └── question-bank.md         # JSON schema
@@ -121,7 +122,7 @@ party-gameshow-builder/
 │   ├── shared/transport/        # local (BroadcastChannel) and Supabase Realtime
 │   ├── host-controller/         # host screen, player phone, config example
 │   ├── pass-and-play/index.html # single-file offline game
-│   └── themes/                  # neo-brutalist and tv-classic tokens
+│   └── themes/                  # neo-brutalist, tv-classic, and gulf-majlis tokens
 ├── examples/                    # Arabic quiz and a bluffing round
 ├── scripts/                     # validate, simulate, write-config
 └── tests/                       # node:test unit tests for the engine

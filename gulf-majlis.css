@@ -1,0 +1,68 @@
+/*
+ * Gulf Majlis theme.
+ * Mood: a warm evening in a majlis. Deep navy stage, sand paper cards,
+ * gold for the moment that matters. Arabic-first typography.
+ *
+ * Same token names as neo-brutalist.css and tv-classic.css, so any screen
+ * built for those themes works here.
+ */
+
+:root {
+  /* Stage and paper */
+  --bg: #041638;          /* deep navy stage */
+  --paper: #f6f0df;       /* warm sand cards */
+  --ink: #101828;         /* text on paper */
+  --ink-light: #f6f0df;   /* text on navy */
+
+  /* Accents: each one has a meaning */
+  --accent-1: #c9a227;    /* gold: the active moment, the timer, the winner */
+  --accent-2: #1f5f5b;    /* deep teal: categories and neutral highlights */
+  --accent-3: #7a3e2b;    /* date-palm brown: secondary cards and tags */
+
+  /* Feedback (always paired with a shape or text) */
+  --correct: #2f7d4f;     /* correct answer, with a check mark */
+  --wrong: #a23b3b;       /* wrong answer, with a cross */
+
+  /* Shape and depth */
+  --border: 2px solid #c9a227;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 14px;
+  --space: 1rem;
+
+  /* Type */
+  --font-ar: "Tajawal", "Cairo", "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-en: "Inter", system-ui, sans-serif;
+  --font-body: var(--font-ar);
+}
+
+/* Geometric majlis pattern, drawn with CSS only (no image files). */
+.stage {
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(201, 162, 39, 0.08) 0 2px, transparent 2px 28px),
+    repeating-linear-gradient(-45deg, rgba(201, 162, 39, 0.08) 0 2px, transparent 2px 28px);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+}
+
+.card {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+/* The active moment gets the gold frame. */
+.is-active {
+  outline: 3px solid var(--accent-1);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
